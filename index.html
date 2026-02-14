@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerology Calculator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1>My Numerology Page</h1>
+    
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+            let dob = prompt("Please enter your date of birth (DDMMYYYY):");
+            let numerologyNumber = calculateNumerology(dob);
+            alert("Your numerology number is: " + numerologyNumber);
+        });
+    // Function to calculate the numerology number----------------------
+
+    function calculateNumerology(dob) {
+
+        let sum=0;
+
+        // add all the digits in the date of birth------------------
+
+        for (let digit of dob) {
+            sum += parseInt(digit);
+        }
+
+    // reduce the sum to a single digit----------------------------
+        while(sum>9){
+            let tempSum=0;
+            for(let digit of sum.toString()){
+                tempSum+=parseInt(digit);
+            }
+            sum = tempSum;
+        }
+        return sum;
+    }
+
+    </script>
+</body>
+</html>
